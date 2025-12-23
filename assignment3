@@ -1,0 +1,105 @@
+Q#1
+
+Initial values
+P1 = ['name']
+I1 = ['Asif Ali Khan']
+A1 = {'a': ['Hello']}
+
+Dictionary combining data
+D = ['name']
+I = ['Asif Ali Khan']
+B = {'a': ['Hello'], 'name': ['Asif Ali Khan']}
+
+print(B)
+
+
+
+```python
+{'a': ['Hello'], 'name': ['Asif Ali Khan']}
+
+
+
+
+
+
+
+
+Q#2
+input_text = ['From', 'age', 'divided', 'by', 'Robin', 'height', 'is', 'one', 'half', 'of', 'Kelly', 'IQ']
+
+Rule: ['x', 'divided', 'by', 'y']
+def match_rule(input_list):
+    bindings = {}
+    if 'divided' in input_list and 'by' in input_list:
+        div_index = input_list.index('divided')
+        by_index = input_list.index('by')
+        a = input_list[:div_index]
+        b = input_list[by_index+1:]
+        bindings['a'] = a
+        bindings['b'] = b
+        return bindings
+    return None
+
+bindings = match_rule(input_text)
+print("Bindings:", bindings)
+
+
+Input:
+prolog
+['kelly', '70', 'minus', '30', 'is', 'Robin', 'height']
+
+
+Rule:
+prolog
+['?x', '?y', 'is', '?z', '?b']
+
+
+Bindings Output (Mapping):
+prolog
+a = ['kelly', '70', 'minus', '30']
+b = ['Robin', 'height']
+
+
+Q#2(1)
+def match_pattern(input_list, rule_pattern):
+    bindings = {}
+    temp = []
+    rule_iter = iter(rule_pattern)
+    input_iter = iter(input_list)
+
+    while True:
+        try:
+            r = next(rule_iter)
+            if r.startswith('?'):
+                var_name = r[1]
+                val = next(input_iter)
+                bindings[var_name] = bindings.get(var_name, []) + [val]
+            else:
+                i = next(input_iter)
+                if r != i:
+                    return None
+        except StopIteration:
+            break
+    return bindings
+
+input_list = ['kelly', '70', 'minus', '30', 'is', 'Robin', 'height']
+rule = ['?x', '?y', 'is', '?z', '?b']
+result = match_pattern(input_list, rule)
+print("Bindings:", result)
+
+
+
+Bindings: {'x': ['kelly'], 'y': ['70'], 'z': ['minus'], 'b': ['30']}
+
+
+solved_equation = {
+    "robin": 4,
+    "kelly": 34,
+    "Fran": 68.0,
+    "hiow": 68.0
+}
+
+Print all values
+for key, value in solved_equation.items():
+    print(f"{key} = {value}")
+
